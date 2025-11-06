@@ -1,0 +1,100 @@
+{
+  "entities": [
+    {
+      "name": "Project",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "varchar",
+          "nullable": false,
+          "default": "active"
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "title",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "varchar",
+          "nullable": false,
+          "default": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Comment",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Assignment",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [],
+      "indexes": [
+        {
+          "fields": [
+            "project_id",
+            "task_id"
+          ],
+          "unique": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Project",
+      "to": "Task",
+      "type": "OneToMany"
+    },
+    {
+      "from": "Task",
+      "to": "Comment",
+      "type": "OneToMany"
+    },
+    {
+      "from": "Assignment",
+      "to": "Project",
+      "type": "ManyToOne"
+    },
+    {
+      "from": "Assignment",
+      "to": "Task",
+      "type": "ManyToOne"
+    }
+  ],
+  "_removedEntities": []
+}
